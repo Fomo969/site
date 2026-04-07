@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice - Formation AJAX</title>
+    <style>
+        /* --- Styles CSS --- */
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Liens en rouge selon la consigne */
+        .red-link {
+            color: #d9534f; /* Rouge */
+            text-decoration: underline;
+        }
+
+        /* Colonne de Gauche (Menu) */
+        .sidebar-left {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-left a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+            margin-bottom: -1px; /* Fusion des bordures */
+            font-size: 10px;
+            font-weight: bold;
+            background-color: #fcfcfc;
+            text-transform: uppercase;
+        }
+
+        .sidebar-left a:hover {
+            background-color: #eee;
+        }
+
+        /* Contenu Central */
+        .main-content {
+            flex: 1;
+        }
+
+        .header-title {
+            color: #ff6600;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .blue-underline {
+            border-bottom: 2px solid #3399ff;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #3399ff;
+            font-size: 18px;
+            border-bottom: 1px solid #3399ff;
+            padding-bottom: 3px;
+            margin-top: 20px;
+        }
+
+        .intro-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            flex: 1;
+            text-align: justify;
+        }
+
+        .promo-img {
+            width: 180px;
+            height: auto;
+            border: 1px solid #ccc;
+            padding: 2px;
+        }
+
+        /* Tableau */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #f4f8ff;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #3399ff;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .data-table th {
+            background-color: #cfe2ff;
+            font-weight: bold;
+        }
+
+        /* Listes avec puces bleues */
+        .custom-list {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .custom-list li::before {
+            content: "▶";
+            color: #3399ff;
+            font-size: 10px;
+            margin-right: 8px;
+        }
+
+        /* Colonne de Droite */
+        .sidebar-right {
+            width: 160px;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .bullet-list li {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .bullet-list li::before {
+            content: "●";
+            margin-right: 5px;
+        }
+
+        .logos-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logos-container img {
+            max-width: 100px;
+            filter: grayscale(20%);
+        }
+
+        .page-footer {
+            text-align: right;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar-left">
+        <a href="#">MAVEN 3.84</a>
+        <a href="#">INTEG. CONTINUE</a>
+        <a href="#">JENKINS 1.5</a>
+        <a href="#">JAVASCRIPT 1.6</a>
+        <a href="#">SENCHA EXTJS 4</a>
+        <a href="#">SENCHA EXTJS 4 AVANCE</a>
+        <a href="#">SENCHA ARCHITECT 2</a>
+        <a href="#">SENCHA TOUCH 2</a>
+        <a href="#">SENCHA GXT 3</a>
+        <a href="#">ANDROID 4</a>
+        <a href="#">ARCHITECTURE JAVA</a>
+        <a href="#">ARCHITECTURE SOA</a>
+        <a href="#">PERFORMANCE JAVA J2EE</a>
+        <a href="#">SECURITE JAVA</a>
+        <a href="#">FUSE ESB SERVICEMIX DEV.</a>
+        <a href="#">FUSE ESB SERVICEMIX 4 ADMIN.</a>
+        <a href="#">MULE ESB 3 DEV.</a>
+        <a href="#">ACTIVEMQ 5.6 ADMINISTRATION</a>
+        <a href="#">ACTIVEMQ 5.6 AVANCE</a>
+        <a href="#">CAMEL 2.9</a>
+        <a href="#">SELENIUM</a>
+        <a href="#">TESTS JAVA</a>
+        <a href="#">CONCEPTION UML</a>
+        <a href="#">DESIGN PATTERN</a>
+        <a href="#">LANGAGE XML</a>
+        <a href="#">ANT 1.8</a>
+        <a href="#">JBOSS 4/5/6</a>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="header-title">Formation AJAX</h1>
+        <div class="blue-underline"></div>
+
+        <section>
+            <h2>Présentation formation AJAX</h2>
+            <div class="intro-section">
+                <div class="intro-text">
+                    <p>En complément de <a href="#" class="red-link">nos tutoriels Ajax</a>, vous apprendrez durant cette formation Ajax à manipuler les composants d'Ajax (Javascript, XML, CSS, le DOM), à établir des échanges client-serveur avec l'objet XMLHttpRequest, utiliser et créer des flux RSS, utiliser et créer sécuriser des services web, sécuriser vos applications Ajax comparer les meilleurs frameworks Ajax du marché.</p>
+                </div>
+                <img src="https://via.placeholder.com/180x120" alt="Formation" class="promo-img">
+            </div>
+            <p>Après cette formation Ajax vous serez prêts pour vos projets de développement (ou migration) d'applications clients riches Web 2.0, mêlant ergonomie et rapidité, rapidité et sécurité.</p>
+        </section>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Dates (S)</th>
+                    <th>Tarif (Euros HT)</th>
+                    <th>Audience</th>
+                    <th>Pratique</th>
+                    <th>Financement</th>
+                    <th>Contact</th>
+                    <th>Inscription</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>20-24 mai (Paris)<br>23-27 sep (Paris)</td>
+                    <td>Inter : 2190<br>Intra : 7500</td>
+                    <td>Développeurs Web</td>
+                    <td>70%</td>
+                    <td><a href="#" class="red-link">Opportunités financement</a></td>
+                    <td>01 40 07 01 20</td>
+                    <td><a href="#" class="red-link">Bulletin inscription</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section>
+            <strong>Logiciels utilisés</strong>
+            <ul class="custom-list">
+                <li>Frameworks ExtJS, jQuery, YUI, GWT</li>
+                <li>Firebug, IEDev Toolbar</li>
+            </ul>
+
+            <h2>Vous allez apprendre à :</h2>
+            <ul class="custom-list">
+                <li>Comprendre ce qu'est Ajax et le web 2.0.</li>
+                <li>Consolider vos connaissances XML, Javascript, CSS, DOM.</li>
+                <li>Déboguer vos applications Ajax avec firebug.</li>
+                <li>Mettre en œuvre animations et contrôles de Scriptaculous.</li>
+                <li>Découvrir par la pratique ExtJs, jquery, GWT.</li>
+                <li>Créer des interfaces utilisateur riches (glisser-déposer, animations...).</li>
+                <li>Développer en Ajax avec votre langage favoris (Javascript, PHP, JAVA).</li>
+                <li>Créer et utiliser des flux RSS, ATOM.</li>
+                <li>Utiliser des services web existants (Flickr, Amazon).</li>
+                <li>Créer des services web SOAP et REST en PHP.</li>
+                <li>Sécuriser vos applications web 2.0.</li>
+            </ul>
+
+            <h2>Cours détaillé formation AJAX</h2>
+            <strong>Introduction</strong>
+            <ul class="custom-list">
+                <li>10 règles pour identifier un site web 2.0</li>
+                <li>Exemples applications web 2.0</li>
+            </ul>
+        </section>
+        
+        <div class="page-footer">Page 1</div>
+    </main>
+
+    <aside class="sidebar-right">
+        <ul class="bullet-list">
+            <li>JAVA 7 : 5-7 juin</li>
+            <li>JEE 7 : 5-7 juin</li>
+            <li>ExtJS4 : 10-12 juin</li>
+            <li>ANDROID : 10-14 juin</li>
+            <li>SPRING3 : 17-21 juin</li>
+            <li>JBOSS 7 : 17-21 juin</li>
+            <li>MAVEN3 : 25-27 juin</li>
+            <li>IntCont : 24-26 juin</li>
+            <li>JSF2 : 10-12 juil</li>
+        </ul>
+
+        <div class="logos-container">
+            <img src="https://via.placeholder.com/80x40?text=AFPA" alt="AFPA">
+            <img src="https://via.placeholder.com/80x40?text=Objectis" alt="Objectis">
+            <img src="https://via.placeholder.com/80x40?text=JCertif" alt="JCertif">
+        </div>
+    </aside>
+</div>
+
+</body>
+</html>
